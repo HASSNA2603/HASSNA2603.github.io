@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hassna Larhzil — CV</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green-dark: #1a3d2b;
+            --green-mid: #2d6a4f;
+            --green-light: #52b788;
+            --green-pale: #d8f3dc;
+            --cream: #f8f5f0;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --text: #1f2937;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 60px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-pale);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--green-light); }
+
+        /* HEADER */
+        #header {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        #header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 70% 30%, rgba(82,183,136,0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        #header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--green-light);
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .etude {
+            font-size: 1rem;
+            color: var(--green-pale);
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+        .user-contacts {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .user-contacts a, .user-contacts span {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .user-contacts a:hover {
+            background: var(--green-light);
+            color: white;
+            border-color: var(--green-light);
+        }
+
+        /* SECTIONS */
+        section {
+            max-width: 1000px;
+            margin: auto;
+            padding: 80px 30px;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--green-dark);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--green-light);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ABOUT */
+        #about p {
+            color: var(--gray);
+            margin-bottom: 16px;
+            font-size: 1rem;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* SKILLS */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .skill-group {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .skill-group h3 {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green-mid);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-item {
+            margin-bottom: 18px;
+        }
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .skill-header span:first-child {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .skill-pct {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--green-pale);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+            border-radius: 6px;
+            transition: width 1.5s ease;
+        }
+
+        /* ACCORDION */
+        .accordion {
+            margin-bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.08);
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .accordion-btn {
+            width: 100%;
+            padding: 18px 24px;
+            background: white;
+            border: none;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .accordion-btn:hover { background: var(--green-pale); }
+        .accordion-btn::before {
+            content: '▸';
+            color: var(--green-light);
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        .accordion-btn.active::before { transform: rotate(90deg); }
+        .accordion-content {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .accordion-content p {
+            padding: 16px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--green-pale);
+        }
+
+        /* PROJECTS — React */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--green-pale);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+        }
+        .project-card h3 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+        }
+        .project-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+        }
+        .project-tag {
+            font-size: 0.72rem;
+            background: var(--green-pale);
+            color: var(--green-mid);
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .project-link {
+            text-decoration: none;    /* ywlli had l'underline m3a a */
+            color: #048643;           /* ykhli loun nafs l'un dyal l card */
+            display: block;
+        }
+        .project-link:hover{
+            color: #056af8;
+        }
+
+        /* CONTACT */
+        form {
+            max-width: 580px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--cream);
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--green-light);
+            background: white;
+        }
+        textarea { resize: vertical; min-height: 120px; }
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: var(--green-mid);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, transform 0.1s;
+        }
+        button[type="submit"]:hover { background: var(--green-dark); }
+        button[type="submit"]:active { transform: scale(0.98); }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--green-dark);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+        footer span { color: var(--green-light); }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px) {
+            .name { font-size: 2rem; }
+            nav { padding: 0 20px; }
+            .nav-links { gap: 16px; }
+            section { padding: 60px 20px; }
+            form { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">Hassna Larhzil</div>
+        <ul class="nav-links">
+            <li><a href="#header">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#Skills">Compétences</a></li>
+            <li><a href="#formation">Formation</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#contacts">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="header">
+        <img src="pic.jpg" alt="Photo de profil">
+        <h1 class="name">Hassna Larhzil</h1>
+        <p class="etude">Étudiante en Licence L2 — Sciences Informatiques</p>
+        <div class="user-contacts">
+            <a href="larhzilhassna@gmail.com"><i class="fas fa-envelope" target="_blank"></i> Email</a>
+            <a href="https://www.linkedin.com/in/hassna-larhzil" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/HASSNA2603" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <span><i class="fas fa-map-marker-alt"></i> Marrakech, Maroc</span>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>À propos</h2>
+        <p>Je suis <strong>Hassna Larhzil</strong>, étudiante en deuxième année de Licence en Sciences Informatiques à l'Université Cadi Ayyad — FSSM — de Marrakech. Après l'obtention de mon Baccalauréat en Sciences Physiques en 2023, j'ai choisi de m'orienter vers l'informatique, un domaine qui me passionne profondément.</p>
+        <p>Mes centres d'intérêt couvrent plusieurs domaines complémentaires : le <strong>développement web</strong>, la <strong>cybersécurité</strong>, l'<strong>intelligence artificielle</strong> et la <strong>data analysis</strong>. Cette diversité me permet d'avoir une vision globale et complète du monde numérique.</p>
+        <p>Mes aspirations professionnelles sont de travailler dans le développement web, l'analyse de données ou la cybersécurité. Je souhaite contribuer à des projets innovants tout en continuant à apprendre dans un environnement technique exigeant.</p>
+    </section>
+
+    <section id="Skills">
+        <h2>Compétences</h2>
+        <div class="skills-container">
+            <div class="skill-group">
+                <h3><i class="fas fa-code"></i> Frontend</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>HTML / CSS</span><span class="skill-pct">90%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="90"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>JavaScript</span><span class="skill-pct">85%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="85"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>ReactJS</span><span class="skill-pct">45%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="45"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>jQuery</span><span class="skill-pct">45%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="45"></div></div>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3><i class="fas fa-server"></i> Backend & Outils</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>MySQL</span><span class="skill-pct">60%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="60"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>GitHub</span><span class="skill-pct">65%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="65"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Python</span><span class="skill-pct">75%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="75"></div></div>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3><i class="fas fa-terminal"></i> autre Langages </h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>C</span><span class="skill-pct">70%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="70"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>C++</span><span class="skill-pct">85%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="85"></div></div>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3><i class="fas fa-terminal"></i> soft Skills </h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Travail en équipe </span></div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Résolution de problèmes</span></div>
+                </div>
+                 <div class="skill-item">
+                    <div class="skill-header"><span>Communication</span></div>
+                </div>
+                 <div class="skill-item">
+                    <div class="skill-header"><span>Créativité</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formation">
+        <h2>Parcours Académique</h2>
+        <div class="accordion">
+            <button type="button" class="accordion-btn">Licence Sciences Informatiques — L2 (2026–en cours)</button>
+            <div class="accordion-content">
+                <p>2ème année Sciences Informatiques — Faculté des Sciences Semlalia, Université Cadi Ayyad, Marrakech.</p>
+            </div>
+        </div>
+        <div class="accordion">
+            <button type="button" class="accordion-btn">Baccalauréat Sciences Physiques — 2023</button>
+            <div class="accordion-content">
+                <p>Lycée Moulay Ismail, El Kelaa des Sraghna.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projets & Expériences</h2>
+        <div id="root"></div>
+    </section>
+
+    <section id="contacts">
+        <h2>Contact</h2>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Nom Complet" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <textarea id="message" placeholder="Votre message..." required></textarea>
+            <button type="submit">Envoyer le message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2025 <span>Hassna Larhzil</span> — Tous droits réservés</p>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            let skillsAnimated = false;
+            $(window).on('scroll', function(){
+                let skillTop = $('#Skills').offset().top - $(window).height() + 100;
+                if($(window).scrollTop() > skillTop && !skillsAnimated){
+                    $('.progress-fill').each(function(){
+                        let width = $(this).data('width');
+                        $(this).animate({width: width + '%'}, 1500);
+                    });
+                    skillsAnimated = true;
+                }
+            });
+
+            $('.accordion-btn').click(function(){
+                let content = $(this).next('.accordion-content');
+                if(content.css('max-height') !== '0px'){
+                    content.css('max-height', '0px');
+                    $(this).removeClass('active');
+                } else {
+                    content.css('max-height', content[0].scrollHeight + 'px');
+                    $(this).addClass('active');
+                }
+            });
+
+            $('#contact-form').on('submit', function(e){
+                e.preventDefault();
+                let name = $('#name').val().trim();
+                let email = $('#email').val().trim();
+                let message = $('#message').val().trim();
+                if(name === '' || email === '' || message === ''){
+                    alert('Veuillez remplir tous les champs');
+                    return;
+                }
+                if(!email.includes('@') || !email.includes('.')){
+                    alert('Email invalide');
+                    return;
+                }
+                alert('Message envoyé avec succès !');
+                this.reset();
+            });
+        });
+    </script>
+
+    <script type="text/babel">
+        const projects = [
+            {
+                icon: "📚",
+                title: "The FAHS Book Store",
+                desc: "Site web 'THE FAHS BOOK STORE ' d'une librairie en ligne avec navigation, catalogue de livres 'philosophy , Fantasy, Religious, Children ' en languages ' Arabic, anglais, Français ' et interface utilisateur moderne.",
+                link : "https://larhzilhassna-eng.github.io/THE-FAHS-BOOKS/Espa-Pers.html", 
+                tags: ["HTML", "CSS", "JavaScript"]
+            },
+            {
+                icon: "🎮",
+                title: "The Little Big Hero Game",
+                desc: "Jeu vidéo 2D développé en C++ avec la bibliothèque SFML, avec animations et gestion des collisions.",
+                tags: ["C++", "SFML" , "STL"]
+            },
+           
+        ];
+
+        function ProjectCard({ icon, title, desc, link ,tags }) {
+            return (
+                <div className="project-card">
+                    <div className="project-icon">{icon}</div>
+                    <h3>{title}</h3>
+                    <a href="https://larhzilhassna-eng.github.io/THE-FAHS-BOOKS/Espa-Pers.html" target="_blank" className="project-link">{link}</a>
+                    <p>{desc}</p>
+                    <div className="project-tags">
+                        {tags.map((tag, i) => (
+                            <span key={i} className="project-tag">{tag}</span>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <div className="projects-grid">
+                    {projects.map((p, i) => (
+                        <ProjectCard
+                            key={i}
+                            icon={p.icon}
+                            title={p.title}
+                            link={p.link}
+                            desc={p.desc}
+                            tags={p.tags}
+                        />
+                    ))}
+                </div>
+            );
+        }
+
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>
